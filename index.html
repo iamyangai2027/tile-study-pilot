@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tile Study · Glaze test pilot</title>
+<style>
+:root{--bg:#f6f4ed;--paper:#fffefa;--ink:#153e34;--dim:#516960;--mut:#dcded3;--accent:#a84524;--soft:#e5eee6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header,main,footer{max-width:1090px;width:92%;margin:auto}header,footer,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.both{justify-content:space-between}header{padding:21px 0 18px;border-bottom:1px solid var(--mut)}.brand{display:flex;align-items:center;gap:10px;font:600 25px/1.15 Georgia,serif;letter-spacing:-1px}.mark{width:25px;height:25px;background:conic-gradient(#b75c3e 0 25%,#d7aa62 25% 50%,#26584a 50% 75%,#83a99d 75%);border-radius:5px;transform:rotate(-7deg)}.eyebrow,.tag{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;color:var(--accent);letter-spacing:1.3px}.tag{color:var(--dim);font-size:11px}.small,small{font-size:13px;color:var(--dim)}.body{max-width:760px;color:var(--dim)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(35px,4.9vw,56px)/1.08 Georgia,serif;letter-spacing:-1.7px}h2{font-size:28px;letter-spacing:-.7px}h3{font-size:16px;margin:10px 0}.intro{padding:27px 0 22px}.intro p{margin-top:10px}.stack>*+*{margin-top:12px}.box{background:var(--paper);border:1px solid var(--mut);border-radius:16px;padding:22px;min-width:0}.work{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}.photo{background:#143e34;color:#fffaed;border:none}.photo .small,.photo .tag{color:#d0e3db}.photo .flex{gap:8px}.photo h2{font-size:24px}.photo .cold{border-color:#8eafa5;background:transparent;color:#f7fff9}
+button,.button,input,select,textarea{font:inherit;color:inherit}button,.button{border-radius:9px;padding:11px 15px;border:1px solid var(--mut);cursor:pointer;background:white;color:var(--ink);font-weight:600;font-size:14px;line-height:1.4;text-decoration:none;display:inline-block;text-align:center;touch-action:manipulation}button:hover,.button:hover{filter:brightness(.96);border-color:#6e9a8f}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.button:focus-visible{outline:3px solid #d59328;outline-offset:3px}.primary{background:var(--ink);color:white;border-color:var(--ink)}.hot{background:#ffddac;border-color:#ffddac;color:#45301e}.plain{background:transparent;padding:6px 1px;border:none;text-decoration:underline;text-underline-offset:4px}.wide{display:block;width:100%}button:disabled{opacity:.45;cursor:default}label,.lab{font-size:13px;font-weight:600;display:block}input,select,textarea{background:white;color:#243e33;padding:9px 10px;width:100%;min-width:0;border-radius:7px;border:1px solid #cbd3cb;font-size:16px;font-weight:400;margin-top:4px}textarea{resize:vertical}select{min-height:43px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twocol>*{min-width:0}.inputgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.lbl{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dim)}.lbl input{padding:7px;margin:0}#board{width:100%;height:auto;display:block;max-height:57vh;object-fit:contain;touch-action:none;cursor:crosshair}#frame{position:relative;border-radius:8px;overflow:hidden;display:flex;justify-content:center;background:#21372f}#board{max-height:none}.bar{padding:10px 14px;background:var(--soft);border-radius:9px;color:var(--ink);font-size:14px}details{border-top:1px solid var(--mut);padding-top:11px}summary{cursor:pointer;font-weight:600;font-size:14px}details p{font-size:14px;margin-top:8px}#timer{font:600 14px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--accent)}
+#results{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.record{display:block;overflow:hidden;font-weight:400;text-align:left;background:var(--paper);border-radius:10px;padding:9px;min-width:0}.record img{display:block;width:100%;aspect-ratio:1.35;object-fit:contain;background:#efebe1;border-radius:6px}.record span,.record strong{display:block;overflow-wrap:anywhere}.record span{font:12px/1.5 Consolas,monospace;color:var(--accent);margin-top:7px}.record strong{font-size:15px;line-height:1.4}.record.chosen{outline:3px solid var(--accent);outline-offset:1px}.record.off{opacity:.62;text-decoration:line-through}.pin{position:sticky;top:5px;z-index:2;background:var(--paper);padding:12px 15px;border-radius:12px;border:1px solid var(--mut);box-shadow:0 4px 20px #18322510}.pin input{max-width:310px;margin:0}.btns{display:flex;gap:8px;flex-wrap:wrap}.check{display:flex;gap:10px;align-items:flex-start;font:15px/1.4 inherit}.check input{width:20px;height:20px;flex:none;margin:1px 0}.warning{color:#973c25;font-size:14px}#reference{display:block;max-width:100%;max-height:65vh;margin:12px auto}footer{border-top:1px solid var(--mut);padding:17px 0 30px;margin-top:28px;font-size:13px;color:var(--dim)}#out{font-size:14px}#done{max-width:770px;margin:auto}.sub{font-size:14px;color:var(--dim)}#note{background:#fee6d1;padding:10px 12px;border-radius:10px;color:#6e311b}.noteWrap{position:fixed;bottom:20px;left:5%;width:90%;max-width:620px;z-index:5}ol{font-size:14px;padding-left:19px;margin:9px 0}li{margin:6px 0}input[type=file],[hidden]{display:none!important}#welc{margin-bottom:18px}#welc summary{color:var(--ink)}.chip{padding:6px 10px;font-size:12px}#setup{scroll-margin-top:5px}
+@media(max-width:790px){header,main,footer{width:min(93%,630px)}header{padding:13px 0;gap:6px}.brand{font-size:22px}.mark{width:21px;height:21px}.tag{font-size:10px}.intro{padding:20px 0 15px}.intro p{font-size:14px}.work{grid-template-columns:1fr;gap:14px}.box{padding:16px;border-radius:13px}#results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pin{padding:10px}.pin input{max-width:100%}.btns{gap:7px}.flex{gap:9px}.photo h2{font-size:22px}button,.button{padding:10px 13px}.plain{padding:5px 2px}#welc{margin-bottom:11px}.record strong{font-size:14px}.record{padding:7px}.inputgrid{gap:7px}.sub{font-size:13px}.chip{padding:6px 8px}.twocol{gap:8px}#edit .btns button{font-size:13px;padding:9px 11px}}
+@media(max-width:370px){.inputgrid{grid-template-columns:1fr}h1{font-size:32px}.box{padding:12px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark"></span>Tile Study</div><div class="flex"><span class="tag" id="type">Illustrated sample</span><span id="timer">Pilot 01</span></div></header>
+<main><section id="setup"><div class="intro"><h1>One photo. A whole batch.</h1><p class="body">Turn a grid of glaze tests into labeled records. Your photo stays on this device.</p></div>
+<details id="welc"><summary>Doing the timed study? Start here before taking your photo.</summary><ol>
+<li>Use two comparable sets of at least six real tiles each. Use your normal method for one set and this tool for the other, in the order you were assigned. Practice with the sample first.</li>
+<li>Start each timed task with loose tiles and your existing test notes. Include arranging, photographing, labeling and checking. The goal is an accurate, findable photo record for each tile with both variables. Use the same level of detail both times.</li>
+<li>For your usual method, start a stopwatch and stop once every record is checked. For this tool, tap below, arrange the tiles in evenly spaced rows and columns, take a picture and choose it. Tap Finish after you check the results. Save your exports before leaving.</li>
+</ol><button class="primary" id="go">Start timed trial</button> <span class="small" id="running"></span></details>
+<div class="work">
+<article class="box photo stack">
+<div class="flex both"><h2>01 &nbsp; Frame your tiles</h2><button class="chip cold" id="sample">Reset sample</button></div>
+<div class="flex"><input id="file" type="file" accept="image/*"><button class="hot" id="choose">Choose photo</button><button class="cold" id="reset">Fit full photo</button><button class="cold" id="rotate">Rotate ↻</button></div>
+<div id="frame"><canvas id="board" aria-label="Adjust the four corner markers to fit your photo"></canvas></div>
+<p class="small">Drag the four gold handles around the entire group, leaving equal margins. The lines should pass between tiles. Use a straight-on photo for best results.</p>
+</article>
+<article class="box stack">
+<h2>02 &nbsp; Label once</h2>
+<label>Batch name<input maxlength="36" id="batch" value="Studio tests 07" autocomplete="off"></label>
+<div class="twocol"><label>Rows<select id="rr"></select></label><label>Columns<select id="cc"></select></label></div>
+<p class="small">Use any two variables, such as bottom glaze × top glaze or glaze × clay body. Labels follow the order in the photo.</p>
+<div><div class="flex both"><b class="lab">Rows · top to bottom</b><button id="copyrows" class="plain chip">Copy to columns</button></div><div id="rowlabels" class="inputgrid"></div></div>
+<div><p class="lab" style="margin-bottom:6px">Columns · left to right</p><div id="collabels" class="inputgrid"></div></div>
+<button class="primary wide" id="build">Review 12 tiles →</button><p class="small">Free research prototype. Export before closing. No account, uploads or automatic saving.</p>
+</article></div></section>
+<section id="edit" class="stack" hidden>
+<div class="intro"><div class="flex both"><span class="eyebrow" id="tot"></span><button id="back" class="plain">← Edit grid & labels</button></div><h1 id="batchTitle"></h1><p class="body">Check every tile against your notes. Select one image, then another to swap the photos while keeping their labels in place. Select an empty spot to skip it.</p></div>
+<details id="original"><summary>Compare with the original photo</summary><canvas id="reference"></canvas></details>
+<div class="flex pin both"><input id="query" type="search" placeholder="Find a label or ID" aria-label="Filter records"><div class="btns"><button id="skip" disabled>Skip tile</button><button id="undo" disabled>Undo</button><button id="clear" disabled>Cancel selection</button></div></div>
+<div id="help" class="sub" aria-live="polite"></div><div id="results"></div>
+<div class="box stack"><label class="check"><input type="checkbox" id="check"><span>I checked the labels and the number of records against the physical tiles or the sample.</span></label><div class="btns"><button class="primary" id="finish">Finish & export →</button><button id="giveup" class="plain">I couldn’t finish</button></div></div></section>
+<section id="done" class="stack" hidden>
+<div class="intro"><span id="status" class="eyebrow"></span><h1 id="finished"></h1></div>
+<div id="exports" class="box stack"><h2>Keep your results</h2><p class="sub">The image sheet includes each photo and its two labels. The CSV includes the original photo position. Downloads stay yours. No account needed.</p><div class="btns"><button id="sheet" class="primary">Save image sheet</button><button id="csv">Save CSV</button><button class="plain" id="review">Review again</button></div><p id="saved" class="small" aria-live="polite"></p></div>
+<div class="box stack" id="feedback"><h2>What would you do next?</h2><p>The proposed iPhone app would keep a searchable library across batches, with image and CSV exports. The planned price is <b>$14.99 once</b>, with no subscription.</p>
+<p class="small">This is a study, not a checkout. Nothing is charged or sent. You can decline and still export your work.</p>
+<label>Your choice<select id="intent"><option value="">Choose a response</option><option>Keep my current method</option><option>I am unsure</option><option>I would only use a free version</option><option>Send me the $14.99 purchase link if it launches</option></select></label>
+<div class="twocol"><label>Usual time (seconds)<input id="old" type="number" min="1" step="1" placeholder="Optional"></label><label>Wrong labels remaining<input id="errors" type="number" min="0" placeholder="Check first"></label></div>
+<label>Did you need help?<select id="assist"><option value="">Choose a response</option><option>No help</option><option>I needed help</option></select></label>
+<label>What took the longest, or made you stop?<textarea id="why" maxlength="380" rows="2" placeholder="No names, addresses or private recipes, please."></textarea></label>
+<button class="primary" id="prepare">Prepare my reply</button><div id="reply" hidden><textarea readonly rows="7" id="out" aria-label="Reply to send"></textarea><button id="copy">Copy reply</button> <span id="copied" class="small"></span><p class="small">Paste this into your original conversation with the researcher. Only a reply that you send can request a future purchase link. Your photo and labels are never included.</p></div></div>
+<div class="box stack" id="sampleEnd"><h2>Practice complete</h2><p>Use real tiles for the timed study. Practice runs are not counted.</p><button id="again" class="primary">Try my own photo</button></div>
+<button class="plain" id="fresh">Start over with the sample</button>
+</section><div class="noteWrap"><p role="alert" id="note" hidden></p></div>
+</main><footer><span>Tile Study &nbsp; / &nbsp; Research prototype</span><button class="plain" id="fail">Report a problem or stop</button><span>Local processing · No tracking</span></footer><script>
+'use strict';
+const $=id=>document.getElementById(id), els=s=>Array.from(document.querySelectorAll(s)), make=t=>document.createElement(t);
+let sample=true,started=0,timed=false,elapsed=0,failed=false,R=4,C=3,swap=[],history=[],focus=-1,omitted=[],thumbs=[],entries=[],stamp=0,dirty=false;
+const pad=n=>String(n).padStart(2,'0'),ctx=canvas=>canvas.getContext('2d',{willReadFrequently:true}),src=make('canvas'),board=$('board'),margin=24;
+let points,drag=-1,srcKey=0,lastKey='',hideAlert;
+function alertMsg(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(hideAlert);hideAlert=setTimeout(()=>$('note').hidden=true,4900)}
+function show(id){for(const k of ['setup','edit','done'])$(k).hidden=k!==id;$('fail').hidden=id==='done';$('note').hidden=true;scrollTo(0,0)}
+function secs(){return Math.max(1,Math.round((Date.now()-started)/1000))}
+function timer(){let n=started?secs():elapsed;$('timer').textContent=n?pad(Math.floor(n/60))+':'+pad(n%60):'Pilot 01'}
+setInterval(timer,500);
+function freshFields(){for(let k of ['intent','old','errors','assist','why','out','query'])$(k).value='';$('reply').hidden=true;$('saved').textContent='';$('copied').textContent='';$('check').checked=false;elapsed=0;history=[];dirty=false;lastKey='';swap=[];timed=false;started=0;$('go').disabled=false;$('running').textContent='';$('type').textContent=sample?'Illustrated sample':'Your photo';timer()}
+function illustration(){
+ src.width=900;src.height=920;let g=ctx(src),seed=163;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ g.fillStyle='#ded7ca';g.fillRect(0,0,900,920);
+ const hues=[['#34877b','#78bda8','#155b59'],['#c77230','#ebb55b','#944522'],['#395d90','#7499bc','#24334d'],['#d7dec6','#fff5cf','#9cafa3']];
+ function shape(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+ for(let i=0;i<12;i++){
+ let c=i%3,r=Math.floor(i/3),[base,hi,lo]=hues[r],clay=['#d9bf99','#ae9985','#ab6440'][c];g.save();g.translate(150+c*300,115+r*230);g.rotate((rnd()-.5)*.045);
+ g.shadowColor='#30231679';g.shadowBlur=11;g.shadowOffsetY=7;g.fillStyle=clay;shape(-128,-94,256,188,12);g.fill();g.shadowColor='transparent';g.clip();
+ g.beginPath();g.moveTo(-126,-94);g.lineTo(-124,45);for(let x=-124;x<=124;x+=4)g.lineTo(x,47+Math.sin(x/13)*3+rnd()*4);g.lineTo(126,-94);g.closePath();
+ let grad=g.createLinearGradient(0,-94,0,55);grad.addColorStop(0,lo);grad.addColorStop(.07,hi);grad.addColorStop(.19,base);grad.addColorStop(.84,base);grad.addColorStop(1,lo);g.fillStyle=grad;g.fill();
+ g.save();g.clip();g.globalAlpha=c*.12;g.fillStyle=clay;g.fillRect(-128,-94,256,152);g.globalAlpha=1;
+ for(let j=0;j<62;j++){let x=rnd()*250-125,y=rnd()*145-94;g.globalAlpha=rnd()*.23;g.fillStyle=rnd()<.49?lo:hi;g.beginPath();g.ellipse(x,y,2+rnd()*19,rnd()*17+5,rnd()*.8,0,7);g.fill()}
+ g.globalAlpha=.8;for(let k=0;k<4;k++){let x=-100+k*9;g.fillStyle=lo+'aa';g.fillRect(x,-92,4,149);g.fillStyle=hi+'cc';g.fillRect(x+4,-92,2,149)}
+ for(let j=0;j<850;j++){g.fillStyle=rnd()<.72?'#271e1569':'#fff8de87';g.beginPath();g.arc(rnd()*250-125,rnd()*155-94,.14+rnd()**3*2,0,7);g.fill()}
+ g.strokeStyle='#fff8e388';g.lineWidth=3;g.beginPath();g.moveTo(-116,-86);g.lineTo(98,-86);g.stroke();g.restore();
+ g.font='bold 21px monospace';g.fillStyle='#5d3c2ebd';g.textAlign='center';g.fillText('S–'+pad(i+1),0,80);g.restore()
+ }
+ const data=g.getImageData(0,0,900,920),a=data.data;for(let i=0;i<a.length;i+=4){let d=(rnd()-.5)*18;a[i]+=d;a[i+1]+=d;a[i+2]+=d}g.putImageData(data,0,0)
+}
+function photoLayout(){
+ srcKey++;const scale=Math.min(1,src.width/src.height*1.38);board.style.width=(scale*100)+'%';const ratio=src.width/src.height;
+ board.width=1048;board.height=Math.round(1000/ratio)+48;resetPoints()
+}
+function resetPoints(){points=[[0,0],[1,0],[1,1],[0,1]];draw()}
+function homography(){
+ const [[a,b],[c,d],[e,f],[g,h]]=points;
+ const dx=c-e,dy=d-f,m=g-e,n=h-f,p=a-c+e-g,q=b-d+f-h,det=dx*n-dy*m;
+ const H=(p*n-q*m)/det,I=(dx*q-dy*p)/det;
+ return [c-a+H*c,g-a+I*g,a,d-b+H*d,h-b+I*h,b,H,I]
+}
+function map(t,u,v){let z=t[6]*u+t[7]*v+1;return [(t[0]*u+t[1]*v+t[2])/z,(t[3]*u+t[4]*v+t[5])/z]}
+function pixel(xy){return [margin+xy[0]*(board.width-margin*2),margin+xy[1]*(board.height-margin*2)]}
+function draw(){const g=ctx(board),w=board.width,h=board.height;g.fillStyle='#20372e';g.fillRect(0,0,w,h);g.drawImage(src,24,24,w-48,h-48);let t=homography();
+ g.beginPath();for(let r=0;r<=R;r++){g.moveTo(...pixel(map(t,0,r/R)));g.lineTo(...pixel(map(t,1,r/R)))}for(let c=0;c<=C;c++){g.moveTo(...pixel(map(t,c/C,0)));g.lineTo(...pixel(map(t,c/C,1)))}
+ g.lineWidth=6;g.strokeStyle='#153e3466';g.stroke();g.strokeStyle='#fff8e7';g.lineWidth=2.6;g.stroke();
+ for(const xy of points){g.beginPath();g.arc(...pixel(xy),19,0,7);g.fillStyle='#ffcf75';g.fill();g.strokeStyle='#1b433a';g.lineWidth=5;g.stroke()}
+}
+function pos(ev){let b=board.getBoundingClientRect();return [(ev.clientX-b.left)/b.width*board.width,(ev.clientY-b.top)/b.height*board.height]}
+function valid(ps){return ps.every(([a,b],i)=>{let [c,d]=ps[(i+1)%4],[e,f]=ps[(i+2)%4];return (c-a)*(f-b)-(d-b)*(e-a)>.018})}
+board.onpointerdown=ev=>{let [x,y]=pos(ev),dist=points.map(v=>{let [a,b]=pixel(v);return Math.hypot(x-a,y-b)});let m=Math.min(...dist);if(m*board.clientWidth/board.width>37)return;drag=dist.indexOf(m);board.setPointerCapture(ev.pointerId)};
+board.onpointermove=e=>{if(drag<0)return;let [x,y]=pos(e),clip=v=>Math.max(0,Math.min(1,v)),pt=points.slice();pt[drag]=[clip((x-24)/(board.width-48)),clip((y-24)/(board.height-48))];if(valid(pt)){points=pt;draw()}};
+board.onlostpointercapture=board.onpointerup=board.onpointercancel=()=>drag=-1;
+function axis(id,n,prefix,values){
+ const box=$(id),old=Array.from(box.querySelectorAll('input')).map(i=>i.value);box.replaceChildren();
+ for(let i=0;i<n;i++){const label=make('label'),inp=make('input');label.textContent=prefix+(i+1);label.className='lbl';inp.maxLength=30;inp.placeholder=prefix==='R'?'Glaze '+(i+1):'Clay '+(i+1);inp.value=(values||old)[i]||'';inp.autocomplete='off';label.append(inp);box.append(label)}
+}
+function grid(rows,cols){R=+$('rr').value;C=+$('cc').value;axis('rowlabels',R,'R',rows);axis('collabels',C,'C',cols);$('build').textContent='Review '+(R*C)+' tile'+(R*C===1?'':'s')+' →';draw()}
+for(const id of ['rr','cc']){for(let i=1;i<=8;i++)$(id).add(new Option(i,i));$(id).onchange=()=>grid()}
+function reset(){sample=true;freshFields();illustration();photoLayout();$('rr').value=4;$('cc').value=3;$('batch').value='Studio tests 07';grid(['Lagoon','Amber','Indigo','Oat'],['White clay','Buff clay','Red clay']);$('welc').open=false;show('setup')}
+$('go').onclick=()=>{if(!sample&&dirty&&!confirm('Start a new timed trial? Exported files are unaffected.'))return;reset();started=Date.now();timed=true;$('go').disabled=true;$('welc').open=true;$('running').textContent='Timer running. Arrange and photograph your tiles now.';$('type').textContent='Waiting for photo';$('build').disabled=true;timer()};
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';const url=URL.createObjectURL(file);$('choose').disabled=true;
+ try{const img=new Image();img.src=url;await img.decode();let w=img.naturalWidth,h=img.naturalHeight;if(!w||!h||w/h<.28||w/h>4)throw Error();
+ if(!sample&&dirty&&!confirm('Replace this photo? Tile swaps and skips will be cleared.'))return;
+ let k=Math.min(1,2200/Math.max(w,h));src.width=Math.round(w*k);src.height=Math.round(h*k);ctx(src).drawImage(img,0,0,src.width,src.height);
+ let first=sample;sample=false;lastKey='';$('build').disabled=false;$('type').textContent=timed?'Timed trial':'Untimed trial';$('welc').open=false;dirty=true;photoLayout();
+ if(first){$('batch').value='Batch 01';grid([],[])}else draw()
+ }catch{$('note').hidden=false;alertMsg('Could not open this picture. Try a standard JPG or PNG with a less extreme aspect ratio.')}finally{URL.revokeObjectURL(url);$('choose').disabled=false}
+};
+function clean(){if((!sample||started)&&!confirm('Clear this session and return to the illustrated sample?'))return;$('build').disabled=false;reset()}
+$('fresh').onclick=$('sample').onclick=clean;
+$('again').onclick=()=>{reset();$('welc').open=true;$('welc').scrollIntoView()};
+$('reset').onclick=resetPoints;
+$('rotate').onclick=()=>{let tmp=make('canvas');tmp.width=src.height;tmp.height=src.width;let g=ctx(tmp);g.translate(tmp.width,0);g.rotate(Math.PI/2);g.drawImage(src,0,0);src.width=tmp.width;src.height=tmp.height;ctx(src).drawImage(tmp,0,0);photoLayout()};
+const readAxis=id=>Array.from($(id).querySelectorAll('input')).map(i=>i.value.trim());
+$('copyrows').onclick=()=>{let a=readAxis('rowlabels');if(readAxis('collabels').some(Boolean)&&!confirm('Replace all column labels with row labels?'))return;$('cc').value=R;grid(a,a)};
+function cut(){
+ const t=homography(),w=src.width,h=src.height,raw=ctx(src).getImageData(0,0,w,h).data;
+ const dist=(i,j)=>Math.hypot(w*(points[i][0]-points[j][0]),h*(points[i][1]-points[j][1]));
+ const unitW=(dist(0,1)+dist(2,3))/(2*C),unitH=(dist(0,3)+dist(1,2))/(2*R),scale=Math.min(1,430/Math.max(unitW,unitH));
+ const W=Math.max(1,Math.round(unitW*scale)),H=Math.max(1,Math.round(unitH*scale));let list=[];
+ for(let i=0;i<R*C;i++){
+   const shot=make('canvas');shot.width=W;shot.height=H;let g=ctx(shot),img=g.createImageData(W,H),d=img.data;
+   for(let j=0;j<H;j++){let v=(Math.floor(i/C)+(j+.5)/H)/R;
+    for(let k=0;k<W;k++){let u=(i%C+(k+.5)/W)/C,z=t[6]*u+t[7]*v+1,x=Math.min(w-1,Math.max(0,Math.floor((t[0]*u+t[1]*v+t[2])*w/z))),y=Math.min(h-1,Math.max(0,Math.floor((t[3]*u+t[4]*v+t[5])*h/z))),a=4*(y*w+x),o=4*(j*W+k);d[o]=raw[a];d[o+1]=raw[a+1];d[o+2]=raw[a+2];d[o+3]=255}
+   }g.putImageData(img,0,0);list.push({canvas:shot,url:shot.toDataURL('image/jpeg',.91)})
+ }return list
+}
+function review(){
+ let row=readAxis('rowlabels'),col=readAxis('collabels');if(!$('batch').value.trim()||[...row,...col].some(t=>!t)){alertMsg('Please add a batch name and one label for each row and column.');let empty=els('#setup input[type="text"],#setup input:not([type])').find(el=>!el.value.trim());if(empty)empty.focus();return}
+ let key=[R,C,srcKey].join('/');if(lastKey!==key&&lastKey&&history.length&&!confirm('The grid has changed. Reset skipped tiles and swaps?'))return;
+ $('build').disabled=true;$('build').textContent='Preparing records…';
+ setTimeout(()=>{try{
+ let pics=cut();if(lastKey!==key){swap=Array.from({length:R*C},(_,i)=>i);history=[];omitted=swap.map(()=>false)}lastKey=key;thumbs=pics;
+ entries=swap.map((_,i)=>({id:pad(i+1),row:row[Math.floor(i/C)],col:col[i%C]}));
+ $('batchTitle').textContent=$('batch').value.trim();$('original').open=false;let ref=$('reference');ref.width=src.width;ref.height=src.height;ctx(ref).drawImage(src,0,0);
+ focus=-1;$('check').checked=false;$('query').value='';show('edit');render()
+ }catch(e){alertMsg('This image is too large for the current browser. Try a smaller JPG.')}finally{$('build').disabled=false;$('build').textContent='Review '+R*C+' tiles →'}},20)
+}
+$('build').onclick=review;$('back').onclick=()=>{show('setup')};
+function occupied(){return entries.map((e,i)=>({...e,i})).filter(e=>!omitted[e.i])}
+function render(){
+ let word=$('query').value.trim().toLowerCase(),box=$('results');box.replaceChildren();
+ entries.forEach((en,i)=>{const title=en.row+' · '+en.col;if(![en.id,en.row,en.col].join(' ').toLowerCase().includes(word))return;
+ let tile=make('button');tile.className='record'+(i===focus?' chosen':'')+(omitted[i]?' off':'');tile.type='button';tile.setAttribute('aria-pressed',String(focus===i));const img=make('img'),id=make('span'),desc=make('strong');img.src=thumbs[swap[i]].url;img.alt='Photo at original position '+pad(swap[i]+1);id.textContent=(omitted[i]?'SKIPPED · ':'#')+en.id+'  /  PHOTO '+pad(swap[i]+1);desc.textContent=title;
+ tile.append(img,id,desc);tile.onclick=()=>chooseTile(i);box.append(tile)});
+ $('tot').textContent=occupied().length+' of '+entries.length+' records included';
+ $('skip').disabled=$('clear').disabled=focus<0;$('skip').textContent=omitted[focus]?'Restore tile':'Skip tile';
+ $('undo').disabled=!history.length;
+ $('help').textContent=!box.children.length?'No matches. Clear your search to return to all tiles.':focus<0?(word?'Filtered view. Exports include all unskipped tiles.':'Tap two tiles to swap their photos.'):'Selected #'+pad(focus+1)+'. Tap another tile to swap or use the button above.'
+}
+function remember(){history.push([swap.slice(),omitted.slice()]);$('check').checked=false}
+function chooseTile(i){if(focus===i)focus=-1;else if(focus<0)focus=i;else{remember();[swap[focus],swap[i]]=[swap[i],swap[focus]];focus=-1}render()}
+$('undo').onclick=()=>{if(history.length)[swap,omitted]=history.pop();focus=-1;$('check').checked=false;render()};
+$('skip').onclick=()=>{if(focus<0)return;remember();omitted[focus]=!omitted[focus];focus=-1;render()};
+$('clear').onclick=()=>{focus=-1;render()};
+$('query').oninput=()=>{focus=-1;render()};
+function stop(fail){
+ if(!fail&&(!occupied().length||!$('check').checked||$('query').value.trim()))return alertMsg('Clear search, include at least one tile and tick the box after checking the batch.');
+ if(fail&&!confirm('Stop the trial without completing a batch? You can still share what blocked you.'))return;
+ if(started){elapsed=secs();started=0}timer();failed=fail;const practice=sample&&!timed;
+ $('exports').hidden=fail;$('feedback').hidden=practice;$('sampleEnd').hidden=!practice;$('status').textContent=practice?'Illustrated practice run':timed?'Timed study · '+elapsed+' seconds':'Untimed trial · practice only';
+ $('finished').textContent=fail?'Trial stopped.':occupied().length+' labeled records ready.';
+ $('reply').hidden=true;$('review').hidden=fail;$('saved').textContent='';show('done')
+}
+$('finish').onclick=()=>stop(false);$('giveup').onclick=$('fail').onclick=()=>stop(true);
+$('review').onclick=()=>{if(timed){started=Date.now()-elapsed*1000;elapsed=0;timer()}show('edit');focus=-1;render()};
+function download(blob,name){let link=make('a'),url=URL.createObjectURL(blob);link.download=name;link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);$('saved').textContent='Requested '+name+'. If the file opens in a new view, use your browser’s Save or Share command.'}
+function safeText(value){let t=String(value).replace(/[\n\r]+/g,' ');if(/^[\s]*[=+@\-]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+$('csv').onclick=()=>{let content=[['batch','record_id','row_label','column_label','source_row','source_column','sample'],...occupied().map(e=>[$('batchTitle').textContent,'T-'+e.id,e.row,e.col,1+Math.floor(swap[e.i]/C),1+swap[e.i]%C,sample?'yes':'no'])].map(a=>a.map(safeText).join(',')).join('\r\n');download(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'}),'tile-study.csv')};
+function fit(g,s,x,y,maxWidth,sz){while(sz>13){g.font='600 '+sz+'px Arial';if(g.measureText(s).width<=maxWidth)break;sz--}g.fillText(s,x,y,maxWidth)}
+$('sheet').onclick=()=>{
+ const a=occupied(),nc=Math.min(4,a.length),cw=a.length>32?302:400,ch=a.length>32?246:324;
+ let canvas=make('canvas');canvas.width=nc*cw+44;canvas.height=130+ch*Math.ceil(a.length/nc);let g=ctx(canvas);
+ g.fillStyle='#f8f6ef';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='#153e34';fit(g,$('batchTitle').textContent,32,50,canvas.width-64,34);g.fillStyle='#a74524';fit(g,'TILE STUDY    /    '+a.length+' RECORDS'+(sample?'    /    ILLUSTRATED SAMPLE':''),32,86,canvas.width-64,18);
+ a.forEach((e,j)=>{let x=22+(j%nc)*cw,y=104+Math.floor(j/nc)*ch;g.fillStyle='#fff';g.fillRect(x+6,y+6,cw-12,ch-12);
+ let img=thumbs[swap[e.i]].canvas,k=Math.min((cw-34)/img.width,(ch-102)/img.height);
+ g.drawImage(img,x+(cw-img.width*k)/2,y+14+(ch-102-img.height*k)/2,img.width*k,img.height*k);
+ g.fillStyle='#a44727';fit(g,'#'+e.id,x+16,y+ch-53,50,19);g.fillStyle='#153e34';fit(g,e.row,x+67,y+ch-53,cw-83,22);fit(g,e.col,x+67,y+ch-23,cw-83,21)
+ });canvas.toBlob(b=>b?download(b,'tile-study.jpg'):alertMsg('Image export unavailable. Save the CSV.'),'image/jpeg',.93)
+};
+$('prepare').onclick=()=>{if(!$('intent').value){alertMsg('Please choose what you would do next.');return}
+ const msg=['Tile Study · '+(timed?'timed exercise':'untimed practice'),failed?'Could not complete':'Completed · '+occupied().length+' records',
+ 'Usual method: '+($('old').value?$('old').value+' s':'not measured'),
+ 'Pilot: '+(timed?elapsed+' s':'not timed'),'Help: '+($('assist').value||'not specified'),'Final label errors: '+(failed?'no batch':$('errors').value||'not checked'),'Decision: '+$('intent').value,'Feedback: '+($('why').value.trim()||'none')];
+ $('out').value=msg.join('\n');$('reply').hidden=false;$('copied').textContent='';$('reply').scrollIntoView({block:'center'})
+};
+$('feedback').oninput=e=>{if(e.target!==$('out'))$('reply').hidden=true};
+$('copy').onclick=async()=>{let t=$('out');t.select();try{await navigator.clipboard.writeText(t.value);$('copied').textContent='Copied. Nothing sent yet.'}catch{$('copied').textContent=document.execCommand('copy')?'Copied. Nothing sent yet.':'Select and copy the reply above.'}};
+reset();
+</script></body></html>
